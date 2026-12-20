@@ -96,6 +96,7 @@ void Trial::runCMC()
 	CMC->setModelFilename("adjusted_" + m_model_file.filename().string());
 	CMC->setDesiredKinematicsFileName(m_name + "_Kinematics_q.sto");
 	CMC->setExternalLoadsFileName(to_string(opensim_dir / m_grf_file));
+	CMC->setExcludedActuators(OpenSim::Array<std::string>({"exo_hip_motor_r", "exo_hip_motor_l", "exo_knee_motor_r", "exo_knee_motor_l"}));
 	CMC->setResultsDir(to_string(opensim_dir / "Results" / m_name));
 	CMC->setInitialTime(motion.getFirstTime());
 	CMC->setFinalTime(motion.getLastTime());
